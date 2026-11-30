@@ -165,31 +165,60 @@ def sample_next_token(logits: torch.Tensor, temperature: float = 0.6, top_p: flo
     return sorted_indices.gather(-1, next_idx)
 
 
-def plot_result(metrics: np.ndarray, think_end: int, prompt_title: str, out_png: Path):
-    steps = np.arange(think_end)
-    fig, axes = plt.subplots(2, 2, figsize=(11.2, 6.7), dpi=300, sharex=True, sharey=True)
-    line_color = "#1f77b4"
+def _shade_vertical_regimes(ax, steps: np.ndarray, y: np.ndarray, theta1: float = 58.0, theta2: float = 80.0):
+    bg = {"R": "#d8e8f3", "E": "#fdf0e2", "T": "#f7dcdf"}
+    if len(steps) < 2:
+        return
+    labels = np.where(y >= theta2, "T", np.where(y >= theta1, "R", "E"))
+    step_w = float(steps[1] - steps[0])
+    start_idx = 0
+    for i in range(1, len(labels) + 1):
+        if i == len(labels) or labels[i] != labels[start_idx]:
+            ax.axvspan(float(steps[start_idx]), float(steps[i - 1]) + step_w, color=bg[labels[start_idx]], alpha=0.95, lw=0, zorder=0)
+            start_idx = i
 
-    panels = [
-        (axes[0, 0], metrics[0, 10, :think_end], "(a) Layer 10 — Strict App. C.2 (Fig. 3(a) Layer)", "GQA pre-softmax maxpool → softmax", "lower right"),
-        (axes[0, 1], metrics[0, 12, :think_end], "(b) Layer 12 — Strict App. C.2 (Fig. 14 Layer)", "GQA pre-softmax maxpool → softmax", "lower right"),
-        (axes[1, 0], metrics[2, 10, :think_end], "(c) Layer 10 — Excluding Position-0 BOS Sink", "BOS removed & renormalized", "lower right"),
-        (axes[1, 1], metrics[6, 10, :think_end], "(d) Layer 10 — Local Sliding Window (W = 128)", "Recent 128 keys only (no length drift)", "upper right"),
+
+def plot_result(metrics: np.ndarray, think_end: int, prompt_title: str, out_png: Path):
+    from matplotlib.patches import Patch
+
+    steps = np.arange(think_end)
+    l12_end = min(think_end, 2750)
+    steps_l12 = np.arange(l12_end)
+    legend_handles = [
+        Patch(facecolor="#a7c9e2", edgecolor="none", label="Reasoning"),
+        Patch(facecolor="#fbe1c6", edgecolor="none", label="Execution"),
+        Patch(facecolor="#efb2b8", edgecolor="none", label="Transition"),
     ]
 
-    for ax, y, title, desc, loc in panels:
-        ax.plot(steps, y, color=line_color, linewidth=0.85, label=f"{desc}\nMean: {y.mean():.1f}% ± {y.std():.1f}%")
-        ax.set_title(title, pad=6, fontweight="bold", fontsize=10.5)
-        ax.set_xlim(0, think_end)
-        ax.set_ylim(0, 102)
-        ax.set_yticks([0, 20, 40, 60, 80, 100])
-        ax.grid(True, linestyle="--", linewidth=0.5, color="#d0d0d0", alpha=0.85)
-        ax.legend(loc=loc, frameon=True, facecolor="white", edgecolor="#cccccc", fontsize=8.5)
+    fig, axes = plt.subplots(2, 2, figsize=(11.4, 6.8), dpi=300)
+    line_color = "#1f77b4"
 
-    axes[0, 0].set_ylabel("Attention Sparsity (%)")
-    axes[1, 0].set_ylabel("Attention Sparsity (%)")
-    axes[1, 0].set_xlabel("Decode Step")
-    axes[1, 1].set_xlabel("Decode Step")
+    l10_ticks = list(range(2000, think_end + 1, 2000)) or [500, 1000, 1500]
+    l12_ticks = list(range(500, l12_end + 1, 500))
+
+    panels = [
+        (axes[0, 0], steps, metrics[0, 10, :think_end], (0, think_end), l10_ticks,
+         f"(a) Layer 10 — Strict App. C.2 (μ={metrics[0, 10, :think_end].mean():.1f}%)", "lower right"),
+        (axes[0, 1], steps_l12, metrics[0, 12, :l12_end], (0, l12_end), l12_ticks,
+         f"(b) Layer 12 — Strict App. C.2 (0–{l12_end}, μ={metrics[0, 12, :l12_end].mean():.1f}%)", "lower right"),
+        (axes[1, 0], steps, metrics[2, 10, :think_end], (0, think_end), l10_ticks,
+         f"(c) Layer 10 — Excluding BOS Sink (μ={metrics[2, 10, :think_end].mean():.1f}%)", "lower right"),
+        (axes[1, 1], steps, metrics[6, 10, :think_end], (0, think_end), l10_ticks,
+         f"(d) Layer 10 — Local Sliding Window W=128 (μ={metrics[6, 10, :think_end].mean():.1f}%)", "upper right"),
+    ]
+
+    for ax, st, y, xlim, xticks, title, loc in panels:
+        _shade_vertical_regimes(ax, st, y, theta1=58.0, theta2=80.0)
+        ax.plot(st, y, color=line_color, linewidth=0.85, zorder=2)
+        ax.set_title(title, pad=6, fontweight="bold", fontsize=10.3)
+        ax.set_xlim(*xlim)
+        ax.set_xticks(xticks)
+        ax.set_ylim(0, 100)
+        ax.set_yticks([0, 20, 40, 60, 80, 100])
+        ax.set_xlabel("Decode Step")
+        ax.set_ylabel("Attention Sparsity (%)")
+        ax.grid(True, linestyle="--", linewidth=0.45, color="#b8b8b8", alpha=0.6, zorder=1)
+        ax.legend(handles=legend_handles, loc=loc, frameon=True, facecolor="white", edgecolor="#cccccc", fontsize=8.4)
 
     fig.suptitle(f"Reproduced Attention Sparsity: DeepSeek-R1-Distill-Llama-8B on {prompt_title}", fontsize=11.8, fontweight="bold", y=0.968)
     plt.tight_layout(rect=[0.01, 0.02, 0.99, 0.935], h_pad=1.5, w_pad=1.4)

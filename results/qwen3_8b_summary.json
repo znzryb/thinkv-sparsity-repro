@@ -1,0 +1,85 @@
+{
+  "model_id": "Qwen/Qwen3-8B",
+  "gpu": "NVIDIA L4",
+  "vram_gb": 22.0,
+  "num_layers": 36,
+  "n_pairs": 12,
+  "language_purity": {
+    "en_avg_zh_ratio": 0.0,
+    "zh_avg_zh_ratio": 0.9136,
+    "en_avg_think_tokens": 2004.9,
+    "zh_avg_think_tokens": 2008.4
+  },
+  "calibration_per_head": {
+    "L_star_en": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "L_star_zh": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "L_star_jaccard": 1.0,
+    "en_max_layer_trimodal_rate": 0.0,
+    "zh_max_layer_trimodal_rate": 0.0,
+    "theta_en": [
+      81.43,
+      87.55
+    ],
+    "theta_zh_native": [
+      83.03,
+      88.86
+    ],
+    "theta_zh_on_en_layers": [
+      83.03,
+      88.86
+    ],
+    "drift_native_pp": [
+      1.6,
+      1.31
+    ],
+    "drift_same_layer_pp": [
+      1.6,
+      1.31
+    ],
+    "en_source": "tertile fallback (non-trimodal!)",
+    "zh_source": "tertile fallback (non-trimodal!)"
+  },
+  "cross_lingual_deployment": {
+    "token_agreement": 0.7901,
+    "tau128_agreement": 0.7989,
+    "math_disagree_rate": 0.2172,
+    "logic_disagree_rate": 0.1969,
+    "R_misclassified_as_T_2bit_risk": 0.3287,
+    "T_missed_eviction_risk": 0.0,
+    "confusion_matrix_rows_zh_cols_en": [
+      [
+        5391,
+        1548,
+        0
+      ],
+      [
+        0,
+        7007,
+        3431
+      ],
+      [
+        0,
+        0,
+        6340
+      ]
+    ]
+  },
+  "keyword_and_tau_check": {
+    "en_kw_lift_pp": 0.93,
+    "zh_kw_lift_pp": 0.88,
+    "en_median_seg_len": 15.0,
+    "zh_median_seg_len": 15.0,
+    "en_t_miss_rate_tau128": 0.7931,
+    "zh_t_miss_rate_tau128": 0.8396
+  }
+}

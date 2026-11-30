@@ -1,0 +1,179 @@
+{
+  "n_base_series": 250,
+  "total_combinations_tested": 315000,
+  "elapsed_sec": 28.67,
+  "grid_axes": {
+    "trims": [
+      0.0,
+      0.05,
+      0.15
+    ],
+    "transforms": [
+      "identity",
+      "log1m",
+      "logit"
+    ],
+    "detrends": [
+      "none",
+      "linear",
+      "poly2",
+      "inv_len"
+    ],
+    "smooths": [
+      "raw",
+      "ma3",
+      "ma8",
+      "ma16",
+      "med5",
+      "ema0.2",
+      "blk4"
+    ],
+    "kde_bandwidths": [
+      0.12,
+      0.15,
+      0.18,
+      0.22,
+      0.28
+    ]
+  },
+  "raw_3mode_vd15_hits": 7765,
+  "raw_3mode_vd15_rate_pct": 2.465,
+  "clean_trimodal_plateau_hits": 0,
+  "synthetic_fig3_reference": {
+    "modes_bw22": 3,
+    "min_valley_depth_bw22": 0.555,
+    "detrended_acf50": 0.881
+  },
+  "sample_raw_hits": [
+    {
+      "source": "strict_c2",
+      "prompt": "AIME24_P1_Aya",
+      "layer": "L0",
+      "metric": "c2_grpmean_1pct",
+      "trim": 0.0,
+      "transform": "identity",
+      "detrend": "none",
+      "smooth": "med5",
+      "bw": 0.12,
+      "min_valley_depth": 0.27,
+      "intrinsic_det_acf50": -0.065
+    },
+    {
+      "source": "strict_c2",
+      "prompt": "AIME24_P1_Aya",
+      "layer": "L0",
+      "metric": "c2_grpmean_1pct",
+      "trim": 0.0,
+      "transform": "identity",
+      "detrend": "linear",
+      "smooth": "ma8",
+      "bw": 0.12,
+      "min_valley_depth": 0.16,
+      "intrinsic_det_acf50": -0.065
+    },
+    {
+      "source": "strict_c2",
+      "prompt": "AIME24_P1_Aya",
+      "layer": "L0",
+      "metric": "c2_grpmean_1pct",
+      "trim": 0.0,
+      "transform": "identity",
+      "detrend": "linear",
+      "smooth": "ma16",
+      "bw": 0.15,
+      "min_valley_depth": 0.196,
+      "intrinsic_det_acf50": -0.065
+    },
+    {
+      "source": "strict_c2",
+      "prompt": "AIME24_P1_Aya",
+      "layer": "L0",
+      "metric": "c2_grpmean_1pct",
+      "trim": 0.0,
+      "transform": "identity",
+      "detrend": "linear",
+      "smooth": "blk4",
+      "bw": 0.18,
+      "min_valley_depth": 0.25,
+      "intrinsic_det_acf50": -0.065
+    },
+    {
+      "source": "strict_c2",
+      "prompt": "AIME24_P1_Aya",
+      "layer": "L0",
+      "metric": "c2_grpmean_1pct",
+      "trim": 0.0,
+      "transform": "identity",
+      "detrend": "poly2",
+      "smooth": "ma8",
+      "bw": 0.12,
+      "min_valley_depth": 0.18,
+      "intrinsic_det_acf50": -0.065
+    },
+    {
+      "source": "strict_c2",
+      "prompt": "AIME24_P1_Aya",
+      "layer": "L0",
+      "metric": "c2_grpmean_1pct",
+      "trim": 0.0,
+      "transform": "identity",
+      "detrend": "poly2",
+      "smooth": "med5",
+      "bw": 0.15,
+      "min_valley_depth": 0.187,
+      "intrinsic_det_acf50": -0.065
+    },
+    {
+      "source": "strict_c2",
+      "prompt": "AIME24_P1_Aya",
+      "layer": "L0",
+      "metric": "c2_grpmean_1pct",
+      "trim": 0.0,
+      "transform": "identity",
+      "detrend": "poly2",
+      "smooth": "blk4",
+      "bw": 0.18,
+      "min_valley_depth": 0.159,
+      "intrinsic_det_acf50": -0.065
+    },
+    {
+      "source": "strict_c2",
+      "prompt": "AIME24_P1_Aya",
+      "layer": "L0",
+      "metric": "c2_grpmean_1pct",
+      "trim": 0.0,
+      "transform": "identity",
+      "detrend": "inv_len",
+      "smooth": "med5",
+      "bw": 0.22,
+      "min_valley_depth": 0.181,
+      "intrinsic_det_acf50": -0.065
+    },
+    {
+      "source": "strict_c2",
+      "prompt": "AIME24_P1_Aya",
+      "layer": "L0",
+      "metric": "c2_grpmean_1pct",
+      "trim": 0.0,
+      "transform": "identity",
+      "detrend": "inv_len",
+      "smooth": "ema0.2",
+      "bw": 0.15,
+      "min_valley_depth": 0.21,
+      "intrinsic_det_acf50": -0.065
+    },
+    {
+      "source": "strict_c2",
+      "prompt": "AIME24_P1_Aya",
+      "layer": "L0",
+      "metric": "c2_grpmean_1pct",
+      "trim": 0.0,
+      "transform": "identity",
+      "detrend": "inv_len",
+      "smooth": "ema0.2",
+      "bw": 0.18,
+      "min_valley_depth": 0.153,
+      "intrinsic_det_acf50": -0.065
+    }
+  ]
+}
