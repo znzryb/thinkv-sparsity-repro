@@ -26,7 +26,7 @@ C2_JSON = ROOT / "results/r1_llama8b_c2_summary.json"
 EXP_A_JSON = ROOT / "results/exp_matrix_preproc_summary.json"
 EXP_B_JSON = ROOT / "results/exp_evicted_kv_summary.json"
 SWEEP_JSON = ROOT / "results/postproc_kde_sweep_summary.json"
-OUT_MAIN = ROOT / "figures/repro_r1_llama8b_sparsity_v2.png"
+OUT_MAIN = ROOT / "figures/repro_r1_llama8b_sparsity_v3.png"
 OUT_DIAG = ROOT / "figures/repro_kde_and_preproc_overview_v2.png"
 
 BG_COLORS = {
@@ -93,19 +93,32 @@ def plot_main_figure(c2: dict):
     line_color = "#1f77b4"
 
     panels = [
-        (axes[0, 0], steps_full, y_l10_c2, (0, think_end), [2000, 4000, 6000],
-         f"(a) Layer 10 — Strict App. C.2 (Fig. 3(a) Layer, μ={y_l10_c2.mean():.1f}%)", "lower right"),
+        (axes[0, 0], steps_full, y_l10_c2, (0, 10800), [2000, 4000, 6000, 8000, 10000],
+         f"(a) Layer 10 — Strict App. C.2 (Fig. 3(a) Layer, μ={y_l10_c2.mean():.1f}%)", "lower right", think_end),
         (axes[0, 1], steps_l12, y_l12_2750, (0, 2750), [500, 1000, 1500, 2000, 2500],
-         f"(b) Layer 12 — Strict App. C.2 (0–2750 Matched, μ={y_l12_2750.mean():.1f}%)", "lower right"),
-        (axes[1, 0], steps_full, y_l10_nosink, (0, think_end), [2000, 4000, 6000],
-         f"(c) Layer 10 — Excluding BOS Sink (μ={y_l10_nosink.mean():.1f}%)", "lower right"),
-        (axes[1, 1], steps_full, y_l10_win128, (0, think_end), [2000, 4000, 6000],
-         f"(d) Layer 10 — Local Sliding Window W=128 (μ={y_l10_win128.mean():.1f}%)", "upper right"),
+         f"(b) Layer 12 — Strict App. C.2 (0–2750 Matched, μ={y_l12_2750.mean():.1f}%)", "lower right", None),
+        (axes[1, 0], steps_full, y_l10_nosink, (0, 10800), [2000, 4000, 6000, 8000, 10000],
+         f"(c) Layer 10 — Excluding BOS Sink (μ={y_l10_nosink.mean():.1f}%)", "lower right", think_end),
+        (axes[1, 1], steps_full, y_l10_win128, (0, 10800), [2000, 4000, 6000, 8000, 10000],
+         f"(d) Layer 10 — Local Sliding Window W=128 (μ={y_l10_win128.mean():.1f}%)", "upper right", think_end),
     ]
 
-    for ax, st, y, xlim, xticks, title, loc in panels:
+    for ax, st, y, xlim, xticks, title, loc, end_marker in panels:
         shade_vertical_regimes(ax, st, y, theta1=58.0, theta2=80.0)
         ax.plot(st, y, color=line_color, linewidth=0.85, zorder=2)
+        if end_marker is not None and end_marker < xlim[1]:
+            ax.axvline(end_marker, color="#555555", linestyle="--", linewidth=1.0, zorder=3)
+            label_y = 52 if loc == "lower right" else 42
+            ax.text(
+                end_marker + 220,
+                label_y,
+                f"</think>\n({end_marker:,} steps)",
+                fontsize=7.8,
+                color="#444444",
+                va="center",
+                ha="left",
+                zorder=4,
+            )
         ax.set_title(title, pad=6, fontweight="bold", color="#1a1a1a")
         ax.set_xlim(*xlim)
         ax.set_xticks(xticks)

@@ -193,23 +193,39 @@ def plot_result(metrics: np.ndarray, think_end: int, prompt_title: str, out_png:
     fig, axes = plt.subplots(2, 2, figsize=(11.4, 6.8), dpi=300)
     line_color = "#1f77b4"
 
-    l10_ticks = list(range(2000, think_end + 1, 2000)) or [500, 1000, 1500]
-    l12_ticks = list(range(500, l12_end + 1, 500))
+    l10_xmax = max(10800, think_end)
+    l10_ticks = list(range(2000, l10_xmax + 1, 2000))
+    l12_xmax = 2750
+    l12_ticks = [500, 1000, 1500, 2000, 2500]
 
     panels = [
-        (axes[0, 0], steps, metrics[0, 10, :think_end], (0, think_end), l10_ticks,
-         f"(a) Layer 10 — Strict App. C.2 (μ={metrics[0, 10, :think_end].mean():.1f}%)", "lower right"),
-        (axes[0, 1], steps_l12, metrics[0, 12, :l12_end], (0, l12_end), l12_ticks,
-         f"(b) Layer 12 — Strict App. C.2 (0–{l12_end}, μ={metrics[0, 12, :l12_end].mean():.1f}%)", "lower right"),
-        (axes[1, 0], steps, metrics[2, 10, :think_end], (0, think_end), l10_ticks,
-         f"(c) Layer 10 — Excluding BOS Sink (μ={metrics[2, 10, :think_end].mean():.1f}%)", "lower right"),
-        (axes[1, 1], steps, metrics[6, 10, :think_end], (0, think_end), l10_ticks,
-         f"(d) Layer 10 — Local Sliding Window W=128 (μ={metrics[6, 10, :think_end].mean():.1f}%)", "upper right"),
+        (axes[0, 0], steps, metrics[0, 10, :think_end], (0, l10_xmax), l10_ticks,
+         f"(a) Layer 10 — Strict App. C.2 (μ={metrics[0, 10, :think_end].mean():.1f}%)", "lower right", think_end),
+        (axes[0, 1], steps_l12, metrics[0, 12, :l12_end], (0, l12_xmax), l12_ticks,
+         f"(b) Layer 12 — Strict App. C.2 (0–2750 Matched, μ={metrics[0, 12, :l12_end].mean():.1f}%)", "lower right", l12_end if l12_end < l12_xmax else None),
+        (axes[1, 0], steps, metrics[2, 10, :think_end], (0, l10_xmax), l10_ticks,
+         f"(c) Layer 10 — Excluding BOS Sink (μ={metrics[2, 10, :think_end].mean():.1f}%)", "lower right", think_end),
+        (axes[1, 1], steps, metrics[6, 10, :think_end], (0, l10_xmax), l10_ticks,
+         f"(d) Layer 10 — Local Sliding Window W=128 (μ={metrics[6, 10, :think_end].mean():.1f}%)", "upper right", think_end),
     ]
 
-    for ax, st, y, xlim, xticks, title, loc in panels:
+    for ax, st, y, xlim, xticks, title, loc, end_marker in panels:
         _shade_vertical_regimes(ax, st, y, theta1=58.0, theta2=80.0)
         ax.plot(st, y, color=line_color, linewidth=0.85, zorder=2)
+        if end_marker is not None and end_marker < xlim[1]:
+            ax.axvline(end_marker, color="#555555", linestyle="--", linewidth=1.0, zorder=3)
+            offset = (xlim[1] - xlim[0]) * 0.02
+            label_y = 52 if loc == "lower right" else 42
+            ax.text(
+                end_marker + offset,
+                label_y,
+                f"</think>\n({end_marker:,} steps)",
+                fontsize=7.8,
+                color="#444444",
+                va="center",
+                ha="left",
+                zorder=4,
+            )
         ax.set_title(title, pad=6, fontweight="bold", fontsize=10.3)
         ax.set_xlim(*xlim)
         ax.set_xticks(xticks)

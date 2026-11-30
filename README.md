@@ -38,7 +38,7 @@ If you spot an obvious mistake in my code, please feel free to open an issue or 
 
 ### 1. Layer 10 & Layer 12 Sparsity Curves (Formatted Similarly to Fig. 3(a) / Fig. 14)
 
-![Reproduced Attention Sparsity](figures/repro_r1_llama8b_sparsity_v2.png)
+![Reproduced Attention Sparsity](figures/repro_r1_llama8b_sparsity_v3.png)
 
 ### 2. KDE Density Curves & Additional Diagnostic Checks
 
@@ -106,6 +106,6 @@ python plot_from_summary.py
 │   └── qwen3_8b_summary.json                     # Qwen3-8B recorded summary
 └── figures/
     ├── open_in_colab.svg                         # Local Colab badge
-    ├── repro_r1_llama8b_sparsity_v2.png          # Sparsity curves figure
+    ├── repro_r1_llama8b_sparsity_v3.png          # Sparsity curves figure
     └── repro_kde_and_preproc_overview_v2.png     # KDE & diagnostic overview figure
 ```
