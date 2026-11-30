@@ -17,7 +17,7 @@ All experiments on `deepseek-ai/DeepSeek-R1-Distill-Llama-8B` (BF16, Hugging Fac
 | **1. Strict App. §C.2 + Common Variants** | [`reproduce_sparsity.py`](reproduce_sparsity.py) | 32 layers × 15 metrics + 8 KV groups (`AIME24 I #9` 7,522 steps & `#1` 1,623 steps) | **`0 / 32`** layers (`0 / 8` KV groups) | [`r1_llama8b_c2_summary.json`](results/r1_llama8b_c2_summary.json) |
 | **1b. Post-Softmax + Per-Q-Head Scan** | [`reproduce_sparsity.py`](reproduce_sparsity.py) | 32 layers × 13 post-softmax metrics + all 32 independent Q-heads on L10 | **`0 / 32`** layers (`0 / 32` Q-heads) | [`r1_llama8b_postsoftmax_summary.json`](results/r1_llama8b_postsoftmax_summary.json) |
 | **2. Literature Matrix Preprocessings** | [`scripts/exp_matrix_preprocessing.py`](scripts/exp_matrix_preprocessing.py) | **21 matrix-level methods** across 32 layers: R-KV 1D MaxPool (`k=5,15,31`), SnapKV 1D AvgPool (`k=5,15,31`), 16/32-query observation windows, drop-4-sinks, dynamic top-`K` key removal (`K=1,4,16`), PagedAttention block sums (`16,64,128`), RaaS absolute thresholds (`1e-3, 1e-4`) | **`0 / 32`** across all 21 methods (`det_acf(50) = 0.03–0.12`) | [`exp_matrix_preproc_summary.json`](results/exp_matrix_preproc_summary.json) |
-| **3. Live Evicted-KV Closed Loops** | [`scripts/exp_evicted_kv_closedloop.py`](scripts/exp_evicted_kv_closedloop.py) | Live physical KV eviction over 4,500 decode steps: **ThinKV TBE progressive annealing** (`kv_len=116–1025`, 66 evictions) & **H2O `k=512` fixed budget** (123 evictions, zero length drift) | **`0 / 32`** across both regimes (`det_acf(50) = 0.08–0.25`) | [`exp_evicted_kv_summary.json`](results/exp_evicted_kv_summary.json) |
+| **3. Live Evicted-KV Closed Loops** | [`scripts/exp_evicted_kv_closedloop.py`](scripts/exp_evicted_kv_closedloop.py) | Live physical KV eviction over 4,500 decode steps: **TBE-style annealing proxy** (keyword-triggered §4.3 schedule `R={64..4}` with top-k retention, `kv_len=116–1025`, 66 evictions) & **H2O `k=512` fixed budget** (123 evictions, zero length drift) | **`0 / 32`** across both regimes (`det_acf(50) = 0.08–0.25`) | [`exp_evicted_kv_summary.json`](results/exp_evicted_kv_summary.json) |
 | **4. Offline Post-Processing & KDE Sweep** | [`scripts/exp_postproc_kde_sweep.py`](scripts/exp_postproc_kde_sweep.py) | **315,000 combinations** (250 recorded layer/metric series × 3 warmup trims × 3 non-linear transforms × 4 detrendings × 7 smoothers × 5 KDE bandwidths; no GPU required) | **`0 / 315,000`** clean tri-modal plateau hits (vs. synthetic Fig. 3 ref: `3 modes, vd=0.56, acf50=0.88`) | [`postproc_kde_sweep_summary.json`](results/postproc_kde_sweep_summary.json) |
 | **5. Qwen3-8B All-36-Layer Check** | [`scripts/exp_qwen3_36layers.py`](scripts/exp_qwen3_36layers.py) | `Qwen/Qwen3-8B` (evaluated in ThinKV App. §E.13), all 36 layers, per-head & GQA max-pool | **`0 / 36`** layers | [`qwen3_8b_summary.json`](results/qwen3_8b_summary.json) |
 
@@ -29,11 +29,11 @@ All experiments on `deepseek-ai/DeepSeek-R1-Distill-Llama-8B` (BF16, Hugging Fac
 
 Using the exact same vertical background shading convention as ThinKV Fig. 3(a) / Fig. 14 (`<58%` Execution, `58–80%` Reasoning, `≥80%` Transition) and matched x-axis step ticks (`2,000`-step ticks for L10; exact `0–2,750` range with `500`-step ticks for L12):
 
-![Reproduced Attention Sparsity](figures/repro_r1_llama8b_sparsity.png)
+![Reproduced Attention Sparsity](figures/repro_r1_llama8b_sparsity.png?raw=1&v=2)
 
 ### 2. KDE Probability Density Curves, 21 Matrix Preprocessings, Evicted-KV Loops & 315K Sweep
 
-![Extended Diagnostics](figures/repro_kde_and_preproc_overview.png)
+![Extended Diagnostics](figures/repro_kde_and_preproc_overview.png?raw=1&v=2)
 
 ---
 

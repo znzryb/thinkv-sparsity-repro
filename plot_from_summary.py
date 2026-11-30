@@ -221,15 +221,15 @@ def plot_diagnostic_overview(c2: dict, exp_a: dict, exp_b: dict, sweep: dict):
     ]
     xb = np.arange(len(sel_b))
     w = 0.35
-    ax.bar(xb - w / 2, [tbe_m[k]["L10_mean"] for k, _ in sel_b], width=w, label="ThinKV TBE Anneal (0/32 tri)", color="#2a9d8f", alpha=0.9)
-    ax.bar(xb + w / 2, [h2o_m[k]["L10_mean"] for k, _ in sel_b], width=w, label="H2O k=512 Fixed (0/32 tri)", color="#e76f51", alpha=0.9)
+    ax.bar(xb - w / 2, [tbe_m[k]["L10_mean"] for k, _ in sel_b], width=w, label="TBE-Style Annealing Proxy (0/32 tri)", color="#2a9d8f", alpha=0.9)
+    ax.bar(xb + w / 2, [h2o_m[k]["L10_mean"] for k, _ in sel_b], width=w, label="H2O k=512 Fixed Budget (0/32 tri)", color="#e76f51", alpha=0.9)
     ax.set_xticks(xb)
     ax.set_xticklabels([lbl for _, lbl in sel_b], fontsize=8.2, rotation=18, ha="right")
-    ax.set_ylim(0, 108)
+    ax.set_ylim(0, 114)
     ax.set_ylabel("Layer 10 Sparsity Mean (%)")
     ax.set_title("(c) Live Evicted-KV Closed Loops (4.5K Steps, No Length Drift)", fontweight="bold", fontsize=9.8, pad=6)
     ax.grid(True, axis="y", linestyle="--", linewidth=0.45, color="#cccccc", alpha=0.8)
-    ax.legend(loc="upper right", fontsize=8.2, frameon=True, facecolor="white")
+    ax.legend(loc="upper right", fontsize=8.0, frameon=True, facecolor="white")
 
     # (d) Detrended Autocorrelation acf(50) & 315,000-Combo Post-Processing Sweep
     ax = axes[1, 1]
@@ -239,7 +239,7 @@ def plot_diagnostic_overview(c2: dict, exp_a: dict, exp_b: dict, sweep: dict):
         ("R-KV MaxP15", ms["rkv_maxpool1d_k15"]["L10_det_acf50"], "#4c8cbf"),
         ("SnapKV Full", ms["obswin_q32_nosink4_avgp5"]["L10_det_acf50"], "#4c8cbf"),
         ("Block-16 Sum", ms["block16_sum_nosink"]["L10_det_acf50"], "#4c8cbf"),
-        ("TBE Evicted", tbe_m["c2_nosink1_grpmean"]["L10_det_acf50"], "#2a9d8f"),
+        ("TBE Proxy", tbe_m["c2_nosink1_grpmean"]["L10_det_acf50"], "#2a9d8f"),
         ("H2O k=512", h2o_m["c2_nosink1_grpmean"]["L10_det_acf50"], "#e76f51"),
     ]
     xa = np.arange(len(acf_items))
