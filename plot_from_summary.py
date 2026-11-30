@@ -26,8 +26,8 @@ C2_JSON = ROOT / "results/r1_llama8b_c2_summary.json"
 EXP_A_JSON = ROOT / "results/exp_matrix_preproc_summary.json"
 EXP_B_JSON = ROOT / "results/exp_evicted_kv_summary.json"
 SWEEP_JSON = ROOT / "results/postproc_kde_sweep_summary.json"
-OUT_MAIN = ROOT / "figures/repro_r1_llama8b_sparsity.png"
-OUT_DIAG = ROOT / "figures/repro_kde_and_preproc_overview.png"
+OUT_MAIN = ROOT / "figures/repro_r1_llama8b_sparsity_v2.png"
+OUT_DIAG = ROOT / "figures/repro_kde_and_preproc_overview_v2.png"
 
 BG_COLORS = {
     "R": "#d8e8f3",

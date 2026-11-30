@@ -29,11 +29,11 @@ All experiments on `deepseek-ai/DeepSeek-R1-Distill-Llama-8B` (BF16, Hugging Fac
 
 Using the exact same vertical background shading convention as ThinKV Fig. 3(a) / Fig. 14 (`<58%` Execution, `58–80%` Reasoning, `≥80%` Transition) and matched x-axis step ticks (`2,000`-step ticks for L10; exact `0–2,750` range with `500`-step ticks for L12):
 
-![Reproduced Attention Sparsity](figures/repro_r1_llama8b_sparsity.png?raw=1&v=2)
+![Reproduced Attention Sparsity](figures/repro_r1_llama8b_sparsity_v2.png)
 
 ### 2. KDE Probability Density Curves, 21 Matrix Preprocessings, Evicted-KV Loops & 315K Sweep
 
-![Extended Diagnostics](figures/repro_kde_and_preproc_overview.png?raw=1&v=2)
+![Extended Diagnostics](figures/repro_kde_and_preproc_overview_v2.png)
 
 ---
 
@@ -96,6 +96,6 @@ python plot_from_summary.py
 │   ├── postproc_kde_sweep_summary.json           # Exp 4 archived summary (315,000 combos)
 │   └── qwen3_8b_summary.json                     # Exp 5 archived summary (Qwen3-8B 36L)
 └── figures/
-    ├── repro_r1_llama8b_sparsity.png             # Paper-matched vertical shading 2x2 figure
-    └── repro_kde_and_preproc_overview.png        # KDE density + 21 preproc + evicted KV + sweep
+    ├── repro_r1_llama8b_sparsity_v2.png          # Paper-matched vertical shading 2x2 figure
+    └── repro_kde_and_preproc_overview_v2.png     # KDE density + 21 preproc + evicted KV + sweep
 ```
