@@ -158,13 +158,24 @@ def plot_diagnostic_overview(c2: dict, exp_a: dict, exp_b: dict, sweep: dict):
         dens = gaussian_kde_curve(arr, grid, bw_factor=0.22)
         ax.plot(grid, dens / dens.max(), color=col, linewidth=1.6, label=lbl)
 
-    ax.set_title("(a) Layer 10 KDE Density Curves (bw = 0.22, Normalized)", fontweight="bold", pad=6)
+    ax.set_title("(a) Layer 10 KDE Density Curves (bw = 0.22, Normalized)", fontweight="bold", fontsize=9.8, pad=6)
     ax.set_xlabel("Attention Sparsity (%)")
     ax.set_ylabel("Normalized Density")
     ax.set_xlim(0, 100)
-    ax.set_ylim(0, 1.12)
+    ax.set_ylim(0, 1.48)
+    ax.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
     ax.grid(True, linestyle="--", linewidth=0.45, color="#cccccc", alpha=0.8)
-    ax.legend(loc="upper left", fontsize=8.0, frameon=True, facecolor="white", framealpha=0.92)
+    ax.legend(
+        loc="upper center",
+        ncol=2,
+        fontsize=7.3,
+        frameon=True,
+        facecolor="white",
+        edgecolor="#cccccc",
+        framealpha=0.95,
+        columnspacing=0.9,
+        handlelength=1.4,
+    )
 
     # (b) Selected Literature Matrix-Level Preprocessings (Exp A, L10 on Rhombus)
     ax = axes[0, 1]
