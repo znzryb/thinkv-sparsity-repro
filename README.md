@@ -1,10 +1,10 @@
 # ThinKV Attention Sparsity Reproduction
 
-[![Open In Colab](https://colab.research.google.com/github/znzryb/thinkv-sparsity-repro/blob/main/thinkv_sparsity_repro.ipynb)](https://colab.research.google.com/github/znzryb/thinkv-sparsity-repro/blob/main/thinkv_sparsity_repro.ipynb)
+[![Open In Colab](figures/open_in_colab.svg)](https://colab.research.google.com/github/znzryb/thinkv-sparsity-repro/blob/main/thinkv_sparsity_repro.ipynb)
 
 A complete, self-contained reproduction suite and runnable Google Colab notebook for inspecting the layer-wise attention sparsity curves and tri-modal KDE distributions reported in **ThinKV (ICLR 2026)** (*ThinKV: Thought-Adaptive KV Cache Compression for Efficient Reasoning Models*, Fig. 3(a) & Fig. 14).
 
-> **Purpose:** This repository transparently documents all of our reproduction attempts—from the literal Appendix §C.2 definition to 21 literature matrix-level preprocessings (R-KV, SnapKV, StreamingLLM, PagedAttention blocks, RaaS), live evicted-KV closed loops (ThinKV TBE annealing & H2O), a 315,000-combination offline post-processing/KDE sweep, and Qwen3-8B all-36-layer checks—so anyone (especially the authors) can quickly inspect our code and point out any implementation detail we might have missed.
+> **Purpose:** This repository transparently documents all of our reproduction attempts—from the literal Appendix §C.2 definition to 21 literature matrix-level preprocessings (R-KV, SnapKV, StreamingLLM, PagedAttention blocks, RaaS), live evicted-KV closed loops (TBE-style annealing proxy & H2O), a 315,000-combination offline post-processing/KDE sweep, and Qwen3-8B all-36-layer checks—so anyone (especially the authors) can quickly inspect our code and point out any implementation detail we might have missed.
 
 ---
 
