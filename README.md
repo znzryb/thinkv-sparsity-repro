@@ -36,9 +36,11 @@ If you spot an obvious mistake in my code, please feel free to open an issue or 
 
 ## Plots From My Current Runs
 
-### 1. Layer 10 & Layer 12 Sparsity Curves (Formatted Similarly to Fig. 3(a) / Fig. 14)
+### 1. Side-by-Side Comparison: ThinKV Paper (Left) vs. My Reproduction (Right & Bottom)
 
-![Reproduced Attention Sparsity](figures/repro_r1_llama8b_sparsity_v3.png)
+![Attention Sparsity Comparison](figures/comparison_paper_vs_repro.png)
+
+*Panels (a) and (c) are excerpted from ThinKV (Ramachandran et al., ICLR 2026), Fig. 3(a) and Fig. 14, solely for side-by-side visual comparison.*
 
 ### 2. KDE Density Curves & Additional Diagnostic Checks
 
@@ -106,6 +108,7 @@ python plot_from_summary.py
 │   └── qwen3_8b_summary.json                     # Qwen3-8B recorded summary
 └── figures/
     ├── open_in_colab.svg                         # Local Colab badge
-    ├── repro_r1_llama8b_sparsity_v3.png          # Sparsity curves figure
+    ├── comparison_paper_vs_repro.png             # Side-by-side comparison figure (paper vs. repro)
+    ├── repro_r1_llama8b_sparsity_v3.png          # Standalone 2x2 reproduction figure (from plot_from_summary.py)
     └── repro_kde_and_preproc_overview_v2.png     # KDE & diagnostic overview figure
 ```
